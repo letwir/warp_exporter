@@ -1,0 +1,13 @@
+[Unit]
+Description=Cloudflare WARP Prometheus Exporter
+After=network-online.target warp-svc.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/warp-exporter -listen :9197 -warp-cli /usr/bin/warp-cli -iface CloudflareWARP -interval 15s -probe-interval 30s
+Restart=always
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
