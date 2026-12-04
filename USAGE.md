@@ -28,6 +28,8 @@ sudo systemctl enable --now warp-exporter.service
 curl -s http://127.0.0.1:9197/metrics
 ```
 
+For deploying inside a Proxmox VE LXC container (`pct push`) and scraping from a separate Docker host, see [examples/proxmox-lxc-systemd.md](examples/proxmox-lxc-systemd.md).
+
 ## 4. `vmagent` Scrape Config
 
 Add the following job to your `vmagent` `scrape.yml` / `prometheus.yml`:
@@ -41,7 +43,9 @@ Add the following job to your `vmagent` `scrape.yml` / `prometheus.yml`:
         instance: 'pi-hole'
 ```
 
-## 5. Grafana Queries (MetricsQL / PromQL)
+## 5. Grafana Dashboard & Queries
+
+Import [grafana/warp-dashboard.json](grafana/warp-dashboard.json) directly in Grafana (`Dashboards → Import`), or use these MetricsQL / PromQL queries:
 
 - **Download / Upload Speed (bps)**:
   ```promql
